@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Roadmap Guide</title>
+    <!-- Tailwind CSS CDN for professional styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            transition: background-color 0.3s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .content-section a {
+            color: #2563eb;
+            text-decoration: underline;
+        }
+
+        /* Custom scrollbar for a cleaner look */
+        .content-wrapper::-webkit-scrollbar {
+            width: 8px;
+        }
+        .content-wrapper::-webkit-scrollbar-track {
+            background: #e5e7eb;
+            border-radius: 10px;
+        }
+        .content-wrapper::-webkit-scrollbar-thumb {
+            background-color: #9ca3af;
+            border-radius: 10px;
+            border: 2px solid #e5e7eb;
+        }
+
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="container min-h-screen flex flex-col items-center justify-center p-4 md:p-8">
+
+        <!-- Splash Screen -->
+        <div id="splash-screen" class="text-center transition-opacity duration-1000 ease-in-out">
+            <h1 class="text-4xl md:text-6xl font-bold text-gray-900 mb-4 animate-fade-in-up">Career Roadmap Guide</h1>
+            <p class="text-lg md:text-xl text-gray-600 mb-8 animate-fade-in-up delay-200">This guide is designed for SIGC BSc students in Tamil Nadu. Choose a path to begin your journey!</p>
+            <button id="start-button" class="bg-blue-600 text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-blue-700 transform transition-all duration-300 hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                Let's Get Started
+            </button>
+        </div>
+
+        <!-- Category Selection Screen -->
+        <div id="selection-screen" class="hidden w-full transition-opacity duration-1000 ease-in-out opacity-0">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6 text-center">Choose Your Ambition</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- IT Job -->
+                <div data-category="it-jobs" class="card p-6 bg-white rounded-xl shadow-md border border-gray-200 hover:border-blue-400">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">IT Job Ambition</h3>
+                    <p class="text-gray-600">For students aiming for a career in technology and software.</p>
+                </div>
+                <!-- Government & Banking -->
+                <div data-category="govt-jobs" class="card p-6 bg-white rounded-xl shadow-md border border-gray-200 hover:border-blue-400">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Government & Banking Jobs Ambition</h3>
+                    <p class="text-gray-600">For students preparing for competitive exams in government and banking sectors.</p>
+                </div>
+                <!-- Business -->
+                <div data-category="business" class="card p-6 bg-white rounded-xl shadow-md border border-gray-200 hover:border-blue-400">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Business Ambition</h3>
+                    <p class="text-gray-600">For students interested in starting their own small business or becoming an entrepreneur.</p>
+                </div>
+                <!-- Dance -->
+                <div data-category="dance" class="card p-6 bg-white rounded-xl shadow-md border border-gray-200 hover:border-blue-400">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Dance Studio Ambition</h3>
+                    <p class="text-gray-600">For students with a passion for dance, teaching, and performance.</p>
+                </div>
+                <!-- IT First, Govt Backup -->
+                <div data-category="it-govt-combo" class="card p-6 bg-white rounded-xl shadow-md border border-gray-200 hover:border-blue-400">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">IT First, Government Backup</h3>
+                    <p class="text-gray-600">For students who want to focus on IT but have a government job as a backup plan.</p>
+                </div>
+                <!-- Govt First, IT Backup -->
+                <div data-category="govt-it-combo" class="card p-6 bg-white rounded-xl shadow-md border border-gray-200 hover:border-blue-400">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Government First, IT Backup</h3>
+                    <p class="text-gray-600">For students who want to focus on government jobs but have an IT career as a backup plan.</p>
+                </div>
+                <!-- Army -->
+                <div data-category="army" class="card p-6 bg-white rounded-xl shadow-md border border-gray-200 hover:border-blue-400">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Army Ambition</h3>
+                    <p class="text-gray-600">For students aspiring to join the Indian Army as an officer.</p>
+                </div>
+                <!-- MBA -->
+                <div data-category="mba" class="card p-6 bg-white rounded-xl shadow-md border border-gray-200 hover:border-blue-400">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Planning for MBA Ambition</h3>
+                    <p class="text-gray-600">For students aiming to pursue a Master of Business Administration after their degree.</p>
+                </div>
+                <!-- UG, PG, Govt Exam -->
+                <div data-category="ug-pg-govt" class="card p-6 bg-white rounded-xl shadow-md border border-gray-200 hover:border-blue-400">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">UG, PG, and Government Exam Ambition</h3>
+                    <p class="text-gray-600">For students who want to excel in their studies, pursue a Master's, and then take government exams.</p>
+                </div>
+                <!-- Fashion Designing -->
+                <div data-category="fashion" class="card p-6 bg-white rounded-xl shadow-md border border-gray-200 hover:border-blue-400">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Fashion Designing Ambition</h3>
+                    <p class="text-gray-600">For students with a passion for fashion, design, and creating clothes.</p>
+                </div>
+                <!-- No Plans -->
+                <div data-category="no-plans" class="card p-6 bg-white rounded-xl shadow-md border border-gray-200 hover:border-blue-400">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">No Plans / No Clear Plans</h3>
+                    <p class="text-gray-600">A guide for students who are still exploring and want to discover their path.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Display Screen -->
+        <div id="content-screen" class="hidden w-full transition-opacity duration-1000 ease-in-out opacity-0">
+            <div class="flex items-center mb-6">
+                <button id="back-button" class="p-2 mr-4 bg-gray-200 rounded-full hover:bg-gray-300 transition-colors duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                </button>
+                <h2 id="content-title" class="text-2xl md:text-3xl font-bold text-gray-900"></h2>
+            </div>
+            <div id="content-wrapper" class="content-wrapper bg-white p-6 md:p-8 rounded-xl shadow-md h-full max-h-[80vh] overflow-y-auto">
+                <!-- Content will be injected here -->
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Career Roadmap Content Templates -->
+    <!-- Content is placed in templates to be dynamically injected into the main view -->
+    <template id="template-no-plans">
+        <h2 class="text-2xl font-bold mb-4">For Students with "No Plans" - How to Choose a Path</h2>
+        <p class="mb-6 italic">This section gives you a simple, three-step guide to find a career path that works for you. The goal is to help you explore your interests and find a direction that feels right.</p>
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Step 1: Discover & Research</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Instruction:</strong> Start by asking yourself, "What do I enjoy?" Then, use that interest to explore career options on the internet.</li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Search for Jobs:</strong> Use simple search terms like "Jobs in [your interest, e.g., computers]" or "Jobs after BSc." You can also search for "list of all jobs in the world."</li>
+                    <li><strong>Find Qualifications:</strong> When you see a job you like, search for its qualifications. For example, search for "How to become a Software Tester" or "What is the exam for a Bank Officer?"</li>
+                    <li><strong>Watch & Learn:</strong> Watch videos on YouTube about "A Day in the Life" of these jobs to see what the work is really like.</li>
+                </ul>
+            </li>
+        </ul>
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Step 2: Compare & Choose</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Instruction:</strong> After you have 2-3 job ideas, compare them to find the best fit for you.</li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Compare Yourself:</strong> Look at the skills needed for each job. Do you already have any of them? Which one feels like a better match for your personality?</li>
+                    <li><strong>Talk to People:</strong> Ask a teacher, a senior student, or a family member about the jobs you're considering. Their advice can be very helpful.</li>
+                    <li><strong>Pick a Path:</strong> Choose one path to focus on. Don't worry if it's not the final choice—the goal is to start learning.</li>
+                </ul>
+            </li>
+        </ul>
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Step 3: Start Building Skills</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Instruction:</strong> Once you have a path, start learning the skills needed for that job. This will confirm if it's the right choice for you.</li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Learn a Basic Skill:</strong> For example, if you chose IT, start a free online tutorial for Python. If you chose government jobs, read a daily current affairs article.</li>
+                    <li><strong>Observe Your Feelings:</strong> As you learn, pay attention to how you feel. Do you feel excited or bored? This feeling is the best guide for finding your true passion.</li>
+                </ul>
+            </li>
+        </ul>
+        <h2 class="text-2xl font-bold mt-8 mb-4">Detailed Career Roadmaps</h2>
+        <p>Here are the complete roadmaps for different career aspirations, including key skills, actionable tasks, and a list of recommended digital tools, seminars, and competitions.</p>
+        <!-- The rest of the content for this category is handled by the other templates -->
+    </template>
+
+    <template id="template-it-jobs">
+        <h2 class="text-2xl font-bold mb-4">Roadmap for IT Job Ambition</h2>
+        <p class="mb-6">This roadmap is for a student with the goal of being ready for entry-level IT jobs like Software Tester, Data Entry Operator, or Junior Web Developer by the end of their degree.</p>
+        
+        <!-- Semester 1 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 1</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Digital Basics Strong:</strong> Master basic computer usage, including efficient file management, using email (Gmail/Outlook), and creating basic documents with Microsoft Office or Google Docs.</li>
+                    <li><strong>Listen & Speak English (Basic):</strong> Focus on understanding simple English conversations. Practice saying small sentences and building a basic vocabulary.</li>
+                    <li><strong>Online Search:</strong> Become proficient at finding information on the internet using effective search terms.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Practice typing speed using free online tools like <a href="https://www.typingclub.com/" target="_blank" rel="noopener noreferrer"><strong>TypingClub</strong></a> or <a href="https://www.keybr.com/" target="_blank" rel="noopener noreferrer"><strong>Keybr</strong></a>.</li>
+                    <li>Join the college's English speaking club or a similar group to practice spoken English.</li>
+                    <li>Watch online videos like "A Day in the Life of a Software Engineer" on YouTube to understand the work culture.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Attend introductory seminars and workshops on campus about coding and IT.</li>
+                    <li>Look for beginner-friendly coding contests on platforms like <a href="https://www.codechef.com/" target="_blank" rel="noopener noreferrer"><strong>CodeChef</strong></a> or <a href="https://www.hackerrank.com/" target="_blank" rel="noopener noreferrer"><strong>HackerRank</strong></a>.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Semester 2 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 2</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Better English Talk:</strong> Practice clear communication, both in spoken and written English.</li>
+                    <li><strong>Excel Basics:</strong> Learn to use Excel or Google Sheets for basic functions like data entry, sorting, and simple calculations.</li>
+                    <li><strong>Start Simple Coding (Python):</strong> Begin your journey with an easy-to-learn language like Python.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Learn to use Excel by creating a personal budget, a class timetable, or a list of book recommendations.</li>
+                    <li>Start learning Python using free websites like <a href="https://www.w3schools.com/" target="_blank" rel="noopener noreferrer"><strong>W3Schools</strong></a> or the beginner tracks on <a href="https://www.codecademy.com/" target="_blank" rel="noopener noreferrer"><strong>Codecademy</strong></a>.</li>
+                    <li>Create a presentation (PowerPoint/Google Slides) on a topic you enjoy, practicing both research and presentation skills.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Participate in college-level programming competitions.</li>
+                    <li>Explore entry-level internships on platforms like <a href="https://internshala.com/" target="_blank" rel="noopener noreferrer"><strong>Internshala</strong></a> to see what skills companies are looking for.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Semester 3 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 3</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Python Stronger:</strong> Move from basic syntax to writing small programs with logic (e.g., a simple calculator).</li>
+                    <li><strong>Web Basics (HTML/CSS):</strong> Learn the building blocks of websites to understand front-end development.</li>
+                    <li><strong>Problem Solving:</strong> Develop a mindset for breaking down complex problems into smaller, manageable steps.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Build a simple webpage about yourself or a hobby using HTML/CSS. Use a free tool like <a href="https://code.visualstudio.com/" target="_blank" rel="noopener noreferrer"><strong>VS Code</strong></a> to write your code.</li>
+                    <li>Solve small coding challenges on platforms like <a href="https://leetcode.com/" target="_blank" rel="noopener noreferrer"><strong>LeetCode</strong></a> or <a href="https://www.hackerrank.com/" target="_blank" rel="noopener noreferrer"><strong>HackerRank</strong></a> to improve your problem-solving.</li>
+                    <li>Research different IT roles like "Software Tester" and "Data Entry Operator" to understand their daily work.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Participate in hackathons, a great way to build your skills and network. A major example is the <a href="https://www.sih.gov.in/" target="_blank" rel="noopener noreferrer"><strong>Smart India Hackathon (SIH)</strong></a>, a government-run competition where you solve real-world problems.</li>
+                    <li>Look for online courses and bootcamps on platforms like <a href="https://internshala.com/" target="_blank" rel="noopener noreferrer"><strong>Internshala</strong></a>.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Semester 4 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 4</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Database Basics (SQL):</strong> Learn to retrieve and save information from a computer's database. This is a crucial skill for many IT jobs.</li>
+                    <li><strong>Software Testing (Manual):</strong> Understand how to check if a program works correctly by identifying bugs.</li>
+                    <li><strong>Resume Basics:</strong> Learn to create a professional resume that highlights your skills and projects.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Work on a mini-project, such as a simple Python program that stores information in a database.</li>
+                    <li>Practice answering common interview questions in English.</li>
+                    <li>Create your first resume using templates from <a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer"><strong>Canva</strong></a> or <a href="https://www.microsoft.com/en-in/microsoft-365/word" target="_blank" rel="noopener noreferrer"><strong>Microsoft Word</strong></a>. List all your computer skills and projects.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Apply for internships on platforms like <a href="https://internshala.com/" target="_blank" rel="noopener noreferrer"><strong>Internshala</strong></a> and other job portals. An internship is a crucial step to gain practical experience.</li>
+                    <li>Attend seminars from industry professionals to learn about the latest technologies.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Semester 5 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 5</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Project Showcase:</strong> Be able to present your computer projects clearly and confidently.</li>
+                    <li><strong>Interview Ready:</strong> Speak confidently, answer questions well, and show enthusiasm.</li>
+                    <li><strong>Job Search:</strong> Know where and how to find IT jobs.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Finalize all your projects to make them look professional. Create a portfolio or a <a href="https://github.com/" target="_blank" rel="noopener noreferrer"><strong>GitHub</strong></a> profile to showcase your work.</li>
+                    <li>Participate in several mock interviews with teachers or friends to gain confidence.</li>
+                    <li>Start searching for "entry-level IT jobs" or "internships" online and in your local area.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Look for hackathons like <a href="https://code4govt.org/" target="_blank" rel="noopener noreferrer"><strong>Code4Govt</strong></a>, which are specifically for solving government-related problems, a great way to apply your skills for a good cause.</li>
+                    <li>Join webinars or online tech talks on platforms like <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer"><strong>LinkedIn</strong></a> to stay updated on industry trends.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Online Safety -->
+        <h3 class="text-xl font-semibold text-red-600 mt-6 mb-2">Online Safety Tips (A Warning)</h3>
+        <p class="text-gray-700 mb-4">When applying for jobs or courses online, be extremely cautious. Never give money for a job offer, and be suspicious of requests for personal information like bank details. Legitimate companies will not ask for money for a job or a training course.</p>
+
+        <!-- Recommended Tools -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Recommended Digital Tools:</h3>
+        <ul class="list-disc list-inside space-y-2">
+            <li><strong>Coding:</strong> <a href="https://www.w3schools.com/" target="_blank" rel="noopener noreferrer"><strong>W3Schools</strong></a>, <a href="https://www.codecademy.com/" target="_blank" rel="noopener noreferrer"><strong>Codecademy</strong></a>, <a href="https://www.hackerrank.com/" target="_blank" rel="noopener noreferrer"><strong>HackerRank</strong></a></li>
+            <li><strong>Documents:</strong> Microsoft Office (Word, Excel, PowerPoint) or Google Suite (Docs, Sheets, Slides).</li>
+            <li><strong>Job Search:</strong> <a href="https://www.naukri.com/" target="_blank" rel="noopener noreferrer"><strong>Naukri</strong></a>, <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer"><strong>LinkedIn</strong></a>, <a href="https://internshala.com/" target="_blank" rel="noopener noreferrer"><strong>Internshala</strong></a>.</li>
+            <li><strong>Communication:</strong> Gmail, WhatsApp, and Google Meet for online meetings.</li>
+        </ul>
+    </template>
+
+    <template id="template-govt-jobs">
+        <h2 class="text-2xl font-bold mb-4">Roadmap for Government & Banking Jobs Ambition</h2>
+        <p class="mb-6">This roadmap is for a student with the goal of being ready for competitive exams for government or banking jobs by the end of their degree.</p>
+        
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Common Government Jobs and Exams</h3>
+        <p class="mb-4">The world of government jobs is vast, with different exams for various roles. Here are some of the most popular ones:</p>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>UPSC (Union Public Service Commission):</strong> A national-level exam for top-level civil service jobs like <strong>IAS</strong> (Indian Administrative Service), <strong>IPS</strong> (Indian Police Service), and <strong>IFS</strong> (Indian Forest Service). The syllabus is very broad and requires long-term preparation.</li>
+            <li><strong>TNPSC (Tamil Nadu Public Service Commission):</strong> State-level exams for jobs in the Tamil Nadu government. Exams like <strong>Group I</strong>, <strong>Group II</strong>, and <strong>Group IV</strong> lead to various officer and clerical positions.</li>
+            <li><strong>SSC (Staff Selection Commission):</strong> Conducts exams like <strong>CGL</strong> (Combined Graduate Level) and <strong>CHSL</strong> (Combined Higher Secondary Level) for central government ministries and departments.</li>
+            <li><strong>Banking Exams:</strong> Conducted by bodies like <strong>IBPS</strong> (Institute of Banking Personnel Selection) for nationalized banks and <strong>SBI</strong> (State Bank of India). These exams are for roles like Probationary Officers (PO) and Clerks. The <strong>RBI Grade B</strong> exam is for an officer-level position in the Reserve Bank of India.</li>
+        </ul>
+        <p class="italic font-bold text-gray-700 mb-6">Important Note: The syllabus for each of these exams is different. You must carefully break down the syllabus for your chosen exam, create your own study plan, and customize it based on your needs.</p>
+
+        <!-- Semester 1 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 1</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Current Affairs (Basic):</strong> Know important daily news about India and Tamil Nadu.</li>
+                    <li><strong>General Knowledge (Basic):</strong> Know basic facts about Indian history, geography, and politics.</li>
+                    <li><strong>Read English (Simple):</strong> Be able to understand simple English articles and headlines.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Read newspapers daily (both Tamil and simple English). A good option is the English newspaper <strong>The Hindu</strong>.</li>
+                    <li>Learn basic GK facts like the capital cities of Indian states and who the Prime Minister and Chief Minister are.</li>
+                    <li>Improve English reading by reading simple stories or articles from the internet.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Attend seminars on competitive exam preparation, often held by coaching centers.</li>
+                    <li>Participate in college-level quizzes on current events and general knowledge.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Semester 2 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 2</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Quantitative Aptitude (Basic Math):</strong> Practice sums like percentages, ratios, averages, and time-and-work problems.</li>
+                    <li><strong>Logical Reasoning (Basic):</strong> Solve simple puzzles, number series, and seating arrangement problems.</li>
+                    <li><strong>English Grammar (Basic):</strong> Understand sentence rules, tenses, and parts of speech.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Use simple books or apps for basic math and reasoning practice. A popular resource is R. S. Aggarwal's book on Quantitative Aptitude.</li>
+                    <li>Focus on learning English grammar rules and solving basic exercises.</li>
+                    <li>Start reading about key GK topics like Indian history and geography.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Take part in aptitude-based competitions hosted by various platforms to test your speed and accuracy.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Semester 3 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 3</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Stronger Aptitude/Reasoning:</strong> Move on to more complex math and logic problems.</li>
+                    <li><strong>Deeper GK/CA:</strong> Know more details about current events and general topics, including the constitution and science.</li>
+                    <li><strong>Banking Basics (for Banking jobs):</strong> Understand what a bank is, its services, and basic economic terms.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Solve practice questions from previous competitive exams (e.g., TNPSC, SSC, IBPS).</li>
+                    <li>Take daily notes on important news points.</li>
+                    <li>For banking jobs, watch simple videos about how banks work on YouTube.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Look for hackathons and competitions organized by government bodies that have a focus on public service, like <strong>Smart India Hackathon</strong> or similar state-level events.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Semester 4 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 4</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Exam Strategy:</strong> Learn how to manage time and prioritize questions during an exam.</li>
+                    <li><strong>Speed & Accuracy:</strong> Solve questions fast and correctly.</li>
+                    <li><strong>Mock Tests:</strong> Practice taking full-length exams under timed conditions.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Take free online mock tests for TNPSC/Banking exams.</li>
+                    <li>Analyze your mistakes after each test and learn from them.</li>
+                    <li>Revise all your GK and Current Affairs notes regularly.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Participate in seminars that teach interview skills and group discussion techniques, which are crucial for the later stages of competitive exams.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Semester 5 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 5</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Interview Skills:</strong> Practice speaking confidently and answering questions well.</li>
+                    <li><strong>Application Process:</strong> Know how to fill exam forms correctly and be aware of all the required documents.</li>
+                    <li><strong>Stress Management:</strong> Stay calm before and during exams.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Practice mock interviews for questions like "Why do you want a government job?".</li>
+                    <li>Regularly check official websites for exam notifications (e.g., <a href="https://www.tnpsc.gov.in/" target="_blank" rel="noopener noreferrer"><strong>TNPSC</strong></a>, <a href="https://www.ibps.in/" target="_blank" rel="noopener noreferrer"><strong>IBPS</strong></a>, <a href="https://ssc.nic.in/" target="_blank" rel="noopener noreferrer"><strong>SSC</strong></a>).</li>
+                    <li>Focus on final revisions, especially for your weak areas.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Engage with online communities or forums for competitive exam aspirants to share tips and stay motivated.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Online Safety -->
+        <h3 class="text-xl font-semibold text-red-600 mt-6 mb-2">Online Safety Tips (A Warning)</h3>
+        <p class="text-gray-700 mb-4">When applying for government or banking exams, be cautious of fake websites or people who ask for money in exchange for a job. Always use the official government websites for applications and information.</p>
+        
+        <!-- Recommended Tools -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Recommended Digital Tools:</h3>
+        <ul class="list-disc list-inside space-y-2">
+            <li><strong>Current Affairs:</strong> <a href="https://www.thehindu.com/" target="_blank" rel="noopener noreferrer"><strong>The Hindu</strong></a> newspaper website, local news apps.</li>
+            <li><strong>Exam Prep:</strong> YouTube channels for TNPSC/SSC/IBPS exam prep, websites like <a href="https://testbook.com/" target="_blank" rel="noopener noreferrer"><strong>Testbook</strong></a> or <a href="https://byjusexamprep.com/" target="_blank" rel="noopener noreferrer"><strong>BYJUs Exam Prep</strong></a>.</li>
+            <li><strong>Communication:</strong> Gmail for official emails.</li>
+            <li><strong>Information:</strong> Wikipedia for basic GK topics.</li>
+        </ul>
+    </template>
+    
+    <template id="template-business">
+        <h2 class="text-2xl font-bold mb-4">Roadmap for Business Ambition</h2>
+        <p class="mb-6">This roadmap is for a student with the goal of being ready to start a small business by the end of their degree.</p>
+        
+        <!-- Semester 1 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 1</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Idea Brainstorming:</strong> Think of new ideas and see problems as business opportunities.</li>
+                    <li><strong>Observe Local Businesses:</strong> Pay attention to how small shops in your city or town operate.</li>
+                    <li><strong>Basic Communication:</strong> Talk clearly about simple ideas.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Think of five business ideas for things you can make or sell in your area, like homemade snacks, jewelry, or tutoring services.</li>
+                    <li>Talk to local shop owners and ask them simple questions about their business.</li>
+                    <li>Learn basic English phrases for greeting customers.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Attend seminars on entrepreneurship and startup fundamentals.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Semester 2 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 2</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Basic Budgeting:</strong> Understand how money comes in and goes out.</li>
+                    <li><strong>Product Photography:</strong> Take good pictures of products with your phone.</li>
+                    <li><strong>Social Media Basics:</strong> Use Instagram or WhatsApp to share pictures.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Create a mock budget for a small business idea using a spreadsheet.</li>
+                    <li>Practice taking clear and appealing photos of everyday items using your phone's camera.</li>
+                    <li>Create a "business" Instagram page and post photos of products you like.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Look for college-level business idea competitions or "ideathons."</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Semester 3 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 3</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Digital Marketing (Simple):</strong> Learn how to show your products online to more people.</li>
+                    <li><strong>Customer Service (Basic):</strong> Learn how to talk nicely to people who want to buy.</li>
+                    <li><strong>Profit & Loss (Simple):</strong> Understand if your business is earning or losing money by tracking sales and expenses.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Design simple ads for your product ideas using a free app like <a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer"><strong>Canva</strong></a>.</li>
+                    <li>Role-play selling a product to a friend to practice your sales pitch.</li>
+                    <li>Calculate the profit on a simple transaction (e.g., buying for ₹10 and selling for ₹15).</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Participate in business plan competitions or startup fairs.</li>
+                    <li>Explore short-term business-related internships on platforms like <a href="https://internshala.com/" target="_blank" rel="noopener noreferrer"><strong>Internshala</strong></a> to get hands-on experience in a company.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Semester 4 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 4</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Business Plan (Simple):</strong> Write down your business idea, target customer, and sales strategy.</li>
+                    <li><strong>Handling Money (Simple):</strong> Learn how to accept cash and online payments.</li>
+                    <li><strong>Problem-Solving:</strong> Think of ways to fix small issues as they arise.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Write a simple, one-page business plan for your idea.</li>
+                    <li>Try selling a small batch of something (e.g., homemade snacks) to classmates or family.</li>
+                    <li>Learn about using payment apps like <strong>Google Pay</strong> or <strong>PhonePe</strong> for business.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Look for government-sponsored innovation challenges, which can sometimes have business-focused themes.</li>
+                    <li>Attend workshops on financial literacy for small businesses.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Semester 5 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 5</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Legal Basics (Awareness):</strong> Understand what documents you might need for a business.</li>
+                    <li><strong>Networking (Local):</strong> Meet other small business owners.</li>
+                    <li><strong>Confidence to Start:</strong> Believe in your idea and be ready to launch.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Research government schemes in Tamil Nadu that help women start businesses.</li>
+                    <li>Talk to a successful woman entrepreneur in your area for advice.</li>
+                    <li>Finalize your product and marketing plan to prepare for the business launch.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Participate in pitch competitions to present your business idea to a panel of judges.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Online Safety -->
+        <h3 class="text-xl font-semibold text-red-600 mt-6 mb-2">Online Safety Tips (A Warning)</h3>
+        <p class="text-gray-700 mb-4">When starting a business or looking for partners online, be cautious. Never share your business idea in detail with strangers and be careful when someone asks for money to "invest" in your business.</p>
+        
+        <!-- Recommended Tools -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Recommended Digital Tools:</h3>
+        <ul class="list-disc list-inside space-y-2">
+            <li><strong>Design & Ads:</strong> <a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer"><strong>Canva</strong></a>, <a href="https://www.adobe.com/express/" target="_blank" rel="noopener noreferrer"><strong>Adobe Express</strong></a>.</li>
+            <li><strong>Social Media:</strong> Instagram Business Account, WhatsApp Business.</li>
+            <li><strong>Payments:</strong> Google Pay, PhonePe, Paytm for business.</li>
+            <li><strong>Documents:</strong> Google Docs/Sheets for business plans and budgets.</li>
+        </ul>
+    </template>
+    
+    <template id="template-dance">
+        <h2 class="text-2xl font-bold mb-4">Roadmap for Dance Studio Ambition</h2>
+        <p class="mb-6">This roadmap is for a student with the goal of being ready to teach dance, perform, or start a small dance class by the end of their degree.</p>
+        
+        <!-- Semester 1 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 1</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Consistent Dance Practice:</strong> Practice your chosen dance style every day.</li>
+                    <li><strong>Observe Dance:</strong> Watch different dance forms, both locally and online.</li>
+                    <li><strong>Basic Communication:</strong> Explain simple ideas clearly.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Dedicate a specific time each day for your dance practice.</li>
+                    <li>Watch videos of great dancers or attend local dance shows.</li>
+                    <li>Talk about your favorite dance styles with friends to improve communication.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Look for and participate in small-scale local dance competitions in your area or nearby cities.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Semester 2 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 2</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Basic Choreography:</strong> Create your own short dance sequences.</li>
+                    <li><strong>Teaching Basics:</strong> Learn how to explain dance steps simply.</li>
+                    <li><strong>Video Recording/Editing (Simple):</strong> Use your phone to record and edit short dance clips.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Choreograph a simple one-minute dance piece.</li>
+                    <li>Try teaching a few dance steps to a classmate or family member.</li>
+                    <li>Record yourself dancing and watch it back to find areas for improvement. Use simple video editing apps like <strong>InShot</strong> or <strong>CapCut</strong>.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Participate in online dance competitions or challenges that are often hosted on platforms like Instagram.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Semester 3 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 3</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Diverse Dance Knowledge:</strong> Learn about other dance forms (classical, folk, modern).</li>
+                    <li><strong>Social Media for Dance:</strong> Use platforms like Instagram or YouTube to share your dance.</li>
+                    <li><strong>Planning a Class:</strong> Understand how to structure a beginner dance class.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Explore some steps from a new dance style.</li>
+                    <li>Create a dance-focused Instagram or YouTube channel.</li>
+                    <li>Design a sample 30-minute outline for a beginner dance class.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Attend dance workshops or seminars by established dance professionals to learn new techniques and network.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Semester 4 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 4</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Studio Management (Basic):</strong> Understand scheduling, pricing, and getting students.</li>
+                    <li><strong>Performance Skills:</strong> Learn how to dance on a stage and connect with an audience.</li>
+                    <li><strong>Networking:</strong> Meet other dancers and choreographers.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Visit local dance schools in your area to see how they operate.</li>
+                    <li>Volunteer to perform at college events to gain stage experience.</li>
+                    <li>Talk to experienced dance teachers and ask for their advice.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Look for state-level or national dance competitions to showcase your talent.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Semester 5 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 5</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Portfolio (Dance):</strong> Create a collection of videos of your best performances and teaching.</li>
+                    <li><strong>Marketing Your Studio:</strong> Learn how to attract students.</li>
+                    <li><strong>Confidence as a Teacher:</strong> Develop belief in your ability to teach.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Create a "dance resume" that lists your training, performances, and teaching experience.</li>
+                    <li>Finalize your business plan: Will you teach from home, rent a space, or join an existing studio?</li>
+                    <li>Practice teaching a full class to prepare for your launch.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Organize a small dance competition or showcase in your college to practice your leadership and event management skills.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Online Safety -->
+        <h3 class="text-xl font-semibold text-red-600 mt-6 mb-2">Online Safety Tips (A Warning)</h3>
+        <p class="text-gray-700 mb-4">When posting your dance videos or a dance studio announcement, be mindful of your privacy. Never give out your home address and be careful about personal details you share online.</p>
+        
+        <!-- Recommended Tools -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Recommended Digital Tools:</h3>
+        <ul class="list-disc list-inside space-y-2">
+            <li><strong>Video:</strong> YouTube, Instagram Reels.</li>
+            <li><strong>Editing:</strong> InShot, CapCut (on phone).</li>
+            <li><strong>Communication:</strong> WhatsApp groups for students, Gmail for professional emails.</li>
+            <li><strong>Music:</strong> Spotify, YouTube Music for practice.</li>
+        </ul>
+    </template>
+    
+    <template id="template-it-govt-combo">
+        <h2 class="text-2xl font-bold mb-4">Roadmap for IT First, Government Backup / Government First, IT Backup Ambition</h2>
+        <p class="mb-6">This roadmap is for a student with the goal of mastering one main career path and having solid skills for a backup option by the end of their degree.</p>
+        
+        <!-- Semester 1 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 1</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed (Common):</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Digital Literacy Strong:</strong> Comfortable with computers, the internet, and email.</li>
+                    <li><strong>Basic English:</strong> Speak small sentences and understand simple talks.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do (Focus on Main Path + Touch on Backup):</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Main Path (80%):</strong> Start learning skills for your main choice (e.g., Python for IT, GK for Govt).</li>
+                    <li><strong>Backup Path (20%):</strong> For backup IT, learn basic computer terms. For backup Govt, read daily English headlines.</li>
+                    <li><strong>Self-Discovery:</strong> Reflect on why you chose these two paths.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Attend seminars for both IT and competitive exams to understand the requirements of each field.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Semester 2 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 2</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed (Common):</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Better English:</strong> Understand and speak more.</li>
+                    <li><strong>Time Management:</strong> Balance studies for both paths.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do (Continue Focus):</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Main Path (80%):</strong> Dive deeper into core skills (e.g., Excel for IT, Aptitude for Govt).</li>
+                    <li><strong>Backup Path (20%):</strong> For backup IT, start simple Python/HTML. For backup Govt, start basic Aptitude/Reasoning.</li>
+                    <li><strong>Set a Study Schedule:</strong> Create a weekly timetable that includes dedicated time for both paths.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Participate in a small college-level coding contest (for IT) and a quiz on current affairs (for Govt).</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Semester 3 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 3</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed (Common):</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Problem-Solving:</strong> Important for both IT and competitive exams.</li>
+                    <li><strong>Focused Learning:</strong> Concentrate on specific topics for each path.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do (Build Specific Skills):</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Main Path (70%):</strong> Work on a mini-project for IT, or solve previous year papers for a Govt exam.</li>
+                    <li><strong>Backup Path (30%):</strong> For backup IT, learn HTML/CSS and basic SQL. For backup Govt, study intensive GK/CA and English grammar.</li>
+                    <li><strong>Track Progress:</strong> Use a notebook to monitor your learning in both areas.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Look for a hackathon like the <a href="https://www.sih.gov.in/" target="_blank" rel="noopener noreferrer"><strong>Smart India Hackathon (SIH)</strong></a> which often has problem statements that combine tech with public services, allowing you to use both skill sets.</li>
+                    <li>Check platforms like <a href="https://internshala.com/" target="_blank" rel="noopener noreferrer"><strong>Internshala</strong></a> for internships that might be relevant to either field, for example, a data entry or business analyst internship.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Semester 4 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 4</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed (Common):</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Interview Basics:</strong> Answer common questions confidently.</li>
+                    <li><strong>Resume/Profile:</strong> Create a basic document of your skills.</li>
+                    <li><strong>Adaptability:</strong> Be ready to switch your focus if needed.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do (Get Ready for Exams/Jobs):</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Main Path (60%):</strong> Prepare intensively for exams or job applications.</li>
+                    <li><strong>Backup Path (40%):</strong> Take mock tests for backup exams or work on a small IT project.</li>
+                    <li><strong>Mock Interviews:</strong> Practice for both IT and government job interviews.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Attend seminars on professional communication and resume building.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Semester 5 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 5</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed (Common):</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Decision Making:</strong> Choose which path to pursue first.</li>
+                    <li><strong>Application Skills:</strong> Fill forms accurately and apply effectively.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do (Final Push):</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Prioritize Applications:</strong> Apply for jobs or exams in your main chosen field.</li>
+                    <li><strong>Maintain Backup Skills:</strong> Keep reviewing your backup topics and solving a few questions weekly.</li>
+                    <li><strong>Be Flexible:</strong> Stay open to opportunities in either field.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Look for hackathons like <a href="https://code4govt.org/" target="_blank" rel="noopener noreferrer"><strong>Code4Govt</strong></a> to showcase your IT skills in a government context.</li>
+                    <li>Use platforms like <a href="https://internshala.com/" target="_blank" rel="noopener noreferrer"><strong>Internshala</strong></a> to look for final-year internships or fresher jobs.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Online Safety -->
+        <h3 class="text-xl font-semibold text-red-600 mt-6 mb-2">Online Safety Tips (A Warning)</h3>
+        <p class="text-gray-700 mb-4">Be cautious of job offers or exam prep courses that ask for a fee. Legitimate companies and official exam bodies do not charge money to offer you a job or to access their application forms.</p>
+        
+        <!-- Recommended Tools -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Recommended Digital Tools:</h3>
+        <ul class="list-disc list-inside space-y-2">
+            <li><strong>IT Tools:</strong> <a href="https://www.w3schools.com/" target="_blank" rel="noopener noreferrer"><strong>W3Schools</strong></a>, <a href="https://www.codecademy.com/" target="_blank" rel="noopener noreferrer"><strong>Codecademy</strong></a>, <a href="https://code.visualstudio.com/" target="_blank" rel="noopener noreferrer"><strong>Visual Studio Code</strong></a> (free code editor).</li>
+            <li><strong>Govt Exam Tools:</strong> Online mock test websites, apps for current affairs and GK.</li>
+            <li><strong>General:</strong> Google Docs/Sheets for planning and tracking, <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer"><strong>LinkedIn</strong></a> for career networking, <a href="https://internshala.com/" target="_blank" rel="noopener noreferrer"><strong>Internshala</strong></a> for internships.</li>
+        </ul>
+    </template>
+    
+    <template id="template-govt-it-combo">
+        <h2 class="text-2xl font-bold mb-4">Roadmap for Government First, IT Backup Ambition</h2>
+        <p class="mb-6">This roadmap is for a student with the goal of mastering one main career path and having solid skills for a backup option by the end of their degree.</p>
+        
+        <!-- This is a duplicate of the previous combo roadmap but the title has been modified to match the selection category -->
+        <!-- Semester 1 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 1</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed (Common):</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Digital Literacy Strong:</strong> Comfortable with computers, the internet, and email.</li>
+                    <li><strong>Basic English:</strong> Speak small sentences and understand simple talks.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do (Focus on Main Path + Touch on Backup):</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Main Path (80%):</strong> Start learning skills for your main choice (e.g., Python for IT, GK for Govt).</li>
+                    <li><strong>Backup Path (20%):</strong> For backup IT, learn basic computer terms. For backup Govt, read daily English headlines.</li>
+                    <li><strong>Self-Discovery:</strong> Reflect on why you chose these two paths.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Attend seminars for both IT and competitive exams to understand the requirements of each field.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Semester 2 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 2</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed (Common):</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Better English:</strong> Understand and speak more.</li>
+                    <li><strong>Time Management:</strong> Balance studies for both paths.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do (Continue Focus):</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Main Path (80%):</strong> Dive deeper into core skills (e.g., Excel for IT, Aptitude for Govt).</li>
+                    <li><strong>Backup Path (20%):</strong> For backup IT, start simple Python/HTML. For backup Govt, start basic Aptitude/Reasoning.</li>
+                    <li><strong>Set a Study Schedule:</strong> Create a weekly timetable that includes dedicated time for both paths.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Participate in a small college-level coding contest (for IT) and a quiz on current affairs (for Govt).</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Semester 3 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 3</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed (Common):</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Problem-Solving:</strong> Important for both IT and competitive exams.</li>
+                    <li><strong>Focused Learning:</strong> Concentrate on specific topics for each path.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do (Build Specific Skills):</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Main Path (70%):</strong> Work on a mini-project for IT, or solve previous year papers for a Govt exam.</li>
+                    <li><strong>Backup Path (30%):</strong> For backup IT, learn HTML/CSS and basic SQL. For backup Govt, study intensive GK/CA and English grammar.</li>
+                    <li><strong>Track Progress:</strong> Use a notebook to monitor your learning in both areas.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Look for a hackathon like the <a href="https://www.sih.gov.in/" target="_blank" rel="noopener noreferrer"><strong>Smart India Hackathon (SIH)</strong></a> which often has problem statements that combine tech with public services, allowing you to use both skill sets.</li>
+                    <li>Check platforms like <a href="https://internshala.com/" target="_blank" rel="noopener noreferrer"><strong>Internshala</strong></a> for internships that might be relevant to either field, for example, a data entry or business analyst internship.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Semester 4 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 4</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed (Common):</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Interview Basics:</strong> Answer common questions confidently.</li>
+                    <li><strong>Resume/Profile:</strong> Create a basic document of your skills.</li>
+                    <li><strong>Adaptability:</strong> Be ready to switch your focus if needed.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do (Get Ready for Exams/Jobs):</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Main Path (60%):</strong> Prepare intensively for exams or job applications.</li>
+                    <li><strong>Backup Path (40%):</strong> Take mock tests for backup exams or work on a small IT project.</li>
+                    <li><strong>Mock Interviews:</strong> Practice for both IT and government job interviews.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Attend seminars on professional communication and resume building.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Semester 5 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 5</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed (Common):</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Decision Making:</strong> Choose which path to pursue first.</li>
+                    <li><strong>Application Skills:</strong> Fill forms accurately and apply effectively.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do (Final Push):</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Prioritize Applications:</strong> Apply for jobs or exams in your main chosen field.</li>
+                    <li><strong>Maintain Backup Skills:</strong> Keep reviewing your backup topics and solving a few questions weekly.</li>
+                    <li><strong>Be Flexible:</strong> Stay open to opportunities in either field.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Look for hackathons like <a href="https://code4govt.org/" target="_blank" rel="noopener noreferrer"><strong>Code4Govt</strong></a> to showcase your IT skills in a government context.</li>
+                    <li>Use platforms like <a href="https://internshala.com/" target="_blank" rel="noopener noreferrer"><strong>Internshala</strong></a> to look for final-year internships or fresher jobs.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Online Safety -->
+        <h3 class="text-xl font-semibold text-red-600 mt-6 mb-2">Online Safety Tips (A Warning)</h3>
+        <p class="text-gray-700 mb-4">Be cautious of job offers or exam prep courses that ask for a fee. Legitimate companies and official exam bodies do not charge money to offer you a job or to access their application forms.</p>
+        
+        <!-- Recommended Tools -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Recommended Digital Tools:</h3>
+        <ul class="list-disc list-inside space-y-2">
+            <li><strong>IT Tools:</strong> <a href="https://www.w3schools.com/" target="_blank" rel="noopener noreferrer"><strong>W3Schools</strong></a>, <a href="https://www.codecademy.com/" target="_blank" rel="noopener noreferrer"><strong>Codecademy</strong></a>, <a href="https://code.visualstudio.com/" target="_blank" rel="noopener noreferrer"><strong>Visual Studio Code</strong></a> (free code editor).</li>
+            <li><strong>Govt Exam Tools:</strong> Online mock test websites, apps for current affairs and GK.</li>
+            <li><strong>General:</strong> Google Docs/Sheets for planning and tracking, <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer"><strong>LinkedIn</strong></a> for career networking, <a href="https://internshala.com/" target="_blank" rel="noopener noreferrer"><strong>Internshala</strong></a> for internships.</li>
+        </ul>
+    </template>
+
+    <template id="template-army">
+        <h2 class="text-2xl font-bold mb-4">Roadmap for Army Ambition</h2>
+        <p class="mb-6">This roadmap is for a student with the goal of being ready for Army Officer entrance exams and physical tests by the end of their degree.</p>
+        
+        <!-- Semester 1 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 1</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Basic Physical Fitness:</strong> Develop stamina for walking and light jogging.</li>
+                    <li><strong>Discipline (Self):</strong> The ability to follow a routine and be punctual.</li>
+                    <li><strong>General Awareness:</strong> Know basic facts about India, its government, and its armed forces.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Start a daily 30-minute walk or jog.</li>
+                    <li>Read about the Indian Army and the different roles for women.</li>
+                    <li>Build a consistent routine for study, exercise, and rest.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Attend seminars or talks by Army recruitment officers, if available.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Semester 2 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 2</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Increased Fitness:</strong> Focus on running faster and doing more challenging exercises.</li>
+                    <li><strong>Current Affairs:</strong> Keep up with national news, especially defense-related news.</li>
+                    <li><strong>English Communication:</strong> Speak clearly and confidently.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Train to run a few kilometers without stopping.</li>
+                    <li>Read the newspaper daily, focusing on defense news and national events.</li>
+                    <li>Practice introducing yourself in English in front of a mirror.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Participate in college sports or fitness competitions.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Semester 3 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 3</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Academics (Strong):</strong> Good marks in your BSc subjects are important.</li>
+                    <li><strong>Logical Thinking:</strong> Solve problems and think clearly.</li>
+                    <li><strong>Teamwork:</strong> Work well with others.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Focus on getting good grades in all your college subjects.</li>
+                    <li>Join the <strong>NCC</strong> (National Cadet Corps) if possible, as the training is very useful for Army entry.</li>
+                    <li>Participate in college groups, sports, or projects to practice teamwork.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Engage in group discussions or debates to improve your public speaking skills.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Semester 4 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 4</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Entrance Exam Prep:</strong> Prepare for the aptitude, GK, and English sections of Army exams (e.g., <strong>CDS - Combined Defence Services Examination</strong>).</li>
+                    <li><strong>Physical Endurance:</strong> Be able to do more challenging physical tasks.</li>
+                    <li><strong>Interview Skills (SSB):</strong> Prepare for group discussions and psychological tests.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Solve previous years' question papers for relevant officer entry exams.</li>
+                    <li>Start intensive physical training with exercises like push-ups and sit-ups.</li>
+                    <li>Practice talking in a group on current topics.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Attend seminars on <strong>SSB</strong> (Service Selection Board) preparation, which are specifically designed for Army aspirants.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Semester 5 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 5</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Leadership Qualities:</strong> Take initiative and guide others.</li>
+                    <li><strong>Mental Toughness:</strong> Stay strong under pressure.</li>
+                    <li><strong>Application Process:</strong> Fill out forms correctly.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Take full mock tests for your target Army entry exams.</li>
+                    <li>Practice for all parts of the Service Selection Board (SSB) interview if possible.</li>
+                    <li>Check the official Army recruitment websites for the latest notifications for women.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Participate in physical fitness challenges or marathons.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Online Safety -->
+        <h3 class="text-xl font-semibold text-red-600 mt-6 mb-2">Online Safety Tips (A Warning)</h3>
+        <p class="text-gray-700 mb-4">Be vigilant about fake Army recruitment websites. Always verify information from the official Indian Army website and never pay money to anyone promising to help you get into the Army.</p>
+        
+        <!-- Recommended Tools -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Recommended Digital Tools:</h3>
+        <ul class="list-disc list-inside space-y-2">
+            <li><strong>Current Affairs:</strong> <a href="https://www.thehindu.com/" target="_blank" rel="noopener noreferrer"><strong>The Hindu</strong></a> newspaper website, local news apps.</li>
+            <li><strong>Exam Prep:</strong> YouTube channels dedicated to CDS/SSB preparation.</li>
+            <li><strong>Physical Fitness:</strong> Workout apps (e.g., <strong>Nike Training Club</strong>, <strong>Strava</strong>) to track your progress.</li>
+            <li><strong>Information:</strong> Indian Army official website (<a href="https://joinindianarmy.nic.in/" target="_blank" rel="noopener noreferrer"><strong>joinindianarmy.nic.in</strong></a>).</li>
+        </ul>
+    </template>
+    
+    <template id="template-mba">
+        <h2 class="text-2xl font-bold mb-4">Roadmap for Planning for MBA Ambition</h2>
+        <p class="mb-6">This roadmap is for a student with the goal of being ready for MBA entrance exams and the admissions process by the end of their degree.</p>
+        
+        <!-- Semester 1 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 1</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Strong BSc Academics:</strong> A good foundation in your science subjects is key for PG admission.</li>
+                    <li><strong>Basic English Reading:</strong> Understand news and simple articles.</li>
+                    <li><strong>General Awareness:</strong> Be aware of important events in business and economics.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Focus on getting high scores in your BSc exams.</li>
+                    <li>Read simple business news headlines from newspapers like The Economic Times.</li>
+                    <li>Develop a habit of reading books or articles in English.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Attend seminars on career options after a BSc degree, including pursuing a Master's degree.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Semester 2 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 2</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Quantitative Aptitude (Basic):</strong> Master the math needed for MBA exams (percentages, ratios, simple algebra).</li>
+                    <li><strong>Verbal Ability (Basic):</strong> Improve English grammar and vocabulary.</li>
+                    <li><strong>Logical Reasoning (Basic):</strong> Solve simple puzzles.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Get a basic book for CAT/MAT/TANCET prep.</li>
+                    <li>Learn 5-10 new English words every day.</li>
+                    <li>Practice brain teasers to improve your logic.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Participate in college-level quiz competitions on business or general knowledge.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Semester 3 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 3</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Advanced Quant/Reasoning:</strong> Solve tougher math and logic problems from MBA entrance exam books.</li>
+                    <li><strong>Reading Comprehension:</strong> Understand complex English paragraphs and answer questions based on them.</li>
+                    <li><strong>Data Interpretation:</strong> Read and understand charts and graphs.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Dedicate specific hours to practicing complex math and reasoning problems.</li>
+                    <li>Read opinion pieces and editorials to improve comprehension.</li>
+                    <li>Practice interpreting graphs and charts you find in newspapers.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Look for college-level business case study competitions.</li>
+                    <li>Attend seminars by MBA alumni to learn from their experiences.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Semester 4 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 4</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Mock Tests:</strong> Take full-length MBA entrance exams like <strong>CAT</strong> or <strong>TANCET</strong>.</li>
+                    <li><strong>Time Management (Exams):</strong> Complete questions quickly and accurately.</li>
+                    <li><strong>General Awareness (Business Focus):</strong> Know about big companies, CEOs, and economic news.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Take mock tests under timed conditions to get used to the pressure.</li>
+                    <li>Analyze your performance after each test to identify your weak areas.</li>
+                    <li>Read business magazines or simple online articles to stay informed.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Look for opportunities to participate in internships on <a href="https://internshala.com/" target="_blank" rel="noopener noreferrer"><strong>Internshala</strong></a> in a business-related field like marketing or HR. This work experience is highly valued for MBA admissions.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Semester 5 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 5</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Group Discussion (GD):</strong> Learn how to talk effectively in a group.</li>
+                    <li><strong>Personal Interview (PI):</strong> Answer interview questions confidently.</li>
+                    <li><strong>Application Strategy:</strong> Learn how to choose the right MBA colleges.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Practice group discussions on current affairs or business topics.</li>
+                    <li>Prepare for common MBA interview questions like "Why MBA?"</li>
+                    <li>Research different colleges and their admission processes after BSc.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Attend seminars on GD/PI preparation, often offered by coaching centers.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Online Safety -->
+        <h3 class="text-xl font-semibold text-red-600 mt-6 mb-2">Online Safety Tips (A Warning)</h3>
+        <p class="text-gray-700 mb-4">When applying for MBA programs, use official college websites only. Be careful of fake admission consultants or agencies that promise guaranteed admission in exchange for money.</p>
+        
+        <!-- Recommended Tools -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Recommended Digital Tools:</h3>
+        <ul class="list-disc list-inside space-y-2">
+            <li><strong>Exam Prep:</strong> Websites like <a href="https://testbook.com/" target="_blank" rel="noopener noreferrer"><strong>Testbook</strong></a>, <a href="https://byjusexamprep.com/" target="_blank" rel="noopener noreferrer"><strong>Byjus Exam Prep</strong></a> for CAT/TANCET prep.</li>
+            <li><strong>Current Affairs:</strong> <strong>The Hindu</strong>, <strong>The Economic Times</strong> websites.</li>
+            <li><strong>Communication:</strong> Gmail for official college applications.</li>
+            <li><strong>Information:</strong> Websites of top MBA colleges in India (IIMs, etc.), <a href="https://internshala.com/" target="_blank" rel="noopener noreferrer"><strong>Internshala</strong></a> for internships.</li>
+        </ul>
+    </template>
+    
+    <template id="template-ug-pg-govt">
+        <h2 class="text-2xl font-bold mb-4">Roadmap for UG, then PG, and Government Exam Ambition</h2>
+        <p class="mb-6">This roadmap is for a student with the goal of successfully completing UG, pursuing PG, and clearing government competitive exams by the end of their degree.</p>
+        
+        <!-- Semester 1 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 1</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Strong UG Academics:</strong> A good performance in your current BSc studies.</li>
+                    <li><strong>Basic English Reading:</strong> Understand simple articles.</li>
+                    <li><strong>Time Management (Basic):</strong> Manage your college studies well.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Focus on getting excellent marks in all your BSc subjects.</li>
+                    <li>Read daily news to stay updated on current events.</li>
+                    <li>Create a study schedule to plan your daily study time.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Attend seminars on the importance of academic excellence for both PG admissions and job applications.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Semester 2 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 2</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Improved UG Academics:</strong> Maintain your high performance.</li>
+                    <li><strong>Basic Government Exam Prep:</strong> Start gentle exposure to GK and Aptitude.</li>
+                    <li><strong>Research PG Options:</strong> Know what Master's degrees are available after BSc.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Continue to excel in your BSc exams.</li>
+                    <li>Spend a couple of hours a week reading a basic GK book.</li>
+                    <li>Explore which Master's course (e.g., M.Sc. in your subject, MCA) interests you.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Participate in college-level quizzes or general knowledge contests.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Semester 3 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 3</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>UG Subject Mastery:</strong> Gain a deep understanding of your BSc subjects.</li>
+                    <li><strong>Focused Govt Exam Prep:</strong> Regularly practice Aptitude, Reasoning, and English.</li>
+                    <li><strong>PG Application Awareness:</strong> Know the requirements for PG admissions.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Study your BSc topics thoroughly, as they might be useful for PG entrance exams.</li>
+                    <li>Increase your government exam prep to a few hours a week.</li>
+                    <li>Understand the syllabus for any entrance exams your desired PG course might have.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Attend seminars on how to prepare for specific PG entrance exams.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Semester 4 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 4</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Balanced Preparation:</strong> Manage final UG exams, PG applications, and government exam prep.</li>
+                    <li><strong>Mock Test Practice:</strong> Take mock tests for both PG entrance (if applicable) and government exams.</li>
+                    <li><strong>Stress Management:</strong> Stay calm during this busy period.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Give your best effort for your final BSc exams.</li>
+                    <li>Practice full mock tests for government exams.</li>
+                    <li>Get all your documents ready and fill out PG application forms.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Look for government-focused seminars and workshops to get guidance on the application process.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Semester 5 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 5</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Strong PG Foundation:</strong> Begin your PG studies effectively.</li>
+                    <li><strong>Consistent Govt Exam Focus:</strong> Keep the momentum for government exams going.</li>
+                    <li><strong>Interview Readiness:</strong> Prepare for interviews for both PG admissions and government jobs.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Start your Master's degree with dedication.</li>
+                    <li>Continue your government exam prep as a regular part of your routine.</li>
+                    <li>Practice mock interviews, focusing on your GK and confidence.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Participate in mock interview sessions organized by your college or by coaching institutes.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Online Safety -->
+        <h3 class="text-xl font-semibold text-red-600 mt-6 mb-2">Online Safety Tips (A Warning)</h3>
+        <p class="text-gray-700 mb-4">When applying for PG admissions or government exams, always use the official websites of the colleges or government bodies. Be careful of third-party websites that ask for money to process your application.</p>
+        
+        <!-- Recommended Tools -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Recommended Digital Tools:</h3>
+        <ul class="list-disc list-inside space-y-2">
+            <li><strong>UG/PG Info:</strong> Websites of different colleges and universities for course details.</li>
+            <li><strong>Exam Prep:</strong> Online platforms for TNPSC/SSC exam preparation.</li>
+            <li><strong>General:</strong> Google Docs/Sheets for planning and organization.</li>
+        </ul>
+    </template>
+    
+    <template id="template-fashion">
+        <h2 class="text-2xl font-bold mb-4">Roadmap for Fashion Designing Ambition</h2>
+        <p class="mb-6">This roadmap is for a student with the goal of being ready to pursue a career in fashion design by the end of their degree.</p>
+        
+        <!-- Semester 1 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 1</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Drawing/Sketching (Basic):</strong> Draw simple figures and clothing.</li>
+                    <li><strong>Observation:</strong> Look at different clothes, colors, and styles around you.</li>
+                    <li><strong>Creativity:</strong> Think of new design ideas.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Practice drawing human figures and clothes daily.</li>
+                    <li>Look at magazines or online pictures for fashion inspiration.</li>
+                    <li>Visit local tailors or shops in your area to see how clothes are made.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Look for local drawing or creative art competitions to build your portfolio.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Semester 2 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 2</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Color Theory (Basic):</strong> Understand how colors work together.</li>
+                    <li><strong>Fabric Knowledge (Basic):</strong> Learn about different types of cloth (e.g., cotton, silk).</li>
+                    <li><strong>Basic Hand Stitching:</strong> Learn very simple stitches.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Experiment with different color combinations in your drawings.</li>
+                    <li>Visit textile shops to touch and learn the names of different fabrics.</li>
+                    <li>Practice basic hand stitches like the running stitch and backstitch.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Participate in college-level design or art competitions.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Semester 3 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 3</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Design Development:</strong> Create actual fashion designs, not just sketches.</li>
+                    <li><strong>Digital Design (Basic):</strong> Use simple apps like Canva to create design ideas.</li>
+                    <li><strong>Trend Awareness:</strong> Know what styles are popular.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Design a small collection of 3-5 outfits with a specific theme.</li>
+                    <li>Create mood boards (digital or physical) to organize your design ideas.</li>
+                    <li>Follow fashion blogs or YouTube channels to stay updated on new trends.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Look for fashion design competitions, which might be organized by design institutes or brands. For example, the Footwear Design & Development Institute (FDDI) sometimes hosts student competitions like "AAKRITI."</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Semester 4 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 4</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Pattern Making (Awareness):</strong> Understand how clothes are cut from fabric.</li>
+                    <li><strong>Machine Stitching (Basic):</strong> Learn to use a sewing machine if possible.</li>
+                    <li><strong>Portfolio Building:</strong> Organize your best designs to show others.</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Research fashion design courses (diplomas or degrees) available after BSc.</li>
+                    <li>Practice using a sewing machine to sew straight lines and simple seams.</li>
+                    <li>Begin creating your design portfolio with your best sketches and ideas.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Look for internships with local fashion designers or boutiques on platforms like <a href="https://internshala.com/" target="_blank" rel="noopener noreferrer"><strong>Internshala</strong></a> to get practical experience.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Semester 5 -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Semester 5</h3>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+            <li><strong>Skills Needed:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li><strong>Presentation Skills:</strong> Explain your designs clearly and confidently.</li>
+                    <li><strong>Marketing (Basic):</strong> Learn how to attract potential clients or schools.</li>
+                    <li><strong>Industry Awareness:</strong> Understand different roles in fashion (designer, merchandiser).</li>
+                </ul>
+            </li>
+            <li><strong>Things to Do:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Finalize your portfolio, making it professional and attractive.</li>
+                    <li>Practice presenting your designs and explaining your inspiration.</li>
+                    <li>Look for internship opportunities with small boutiques or designers in your area.</li>
+                </ul>
+            </li>
+            <li><strong>Competitions & Platforms:</strong>
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                    <li>Attend fashion seminars or fashion shows to network with people in the industry.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <!-- Online Safety -->
+        <h3 class="text-xl font-semibold text-red-600 mt-6 mb-2">Online Safety Tips (A Warning)</h3>
+        <p class="text-gray-700 mb-4">When applying for internships or working with new clients online, be cautious. Avoid giving out your personal bank details and be wary of people who ask for money to "secure" your internship or project.</p>
+        
+        <!-- Recommended Tools -->
+        <h3 class="text-xl font-semibold text-blue-600 mt-6 mb-2">Recommended Digital Tools:</h3>
+        <ul class="list-disc list-inside space-y-2">
+            <li><strong>Design:</strong> <a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer"><strong>Canva</strong></a>, <a href="https://www.adobe.com/express/" target="_blank" rel="noopener noreferrer"><strong>Adobe Express</strong></a>.</li>
+            <li><strong>Portfolio:</strong> Instagram, Pinterest, or a simple website builder.</li>
+            <li><strong>Information:</strong> YouTube channels about fashion history and trends.</li>
+            <li><strong>Communication:</strong> Gmail for professional communication.</li>
+        </ul>
+    </template>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const splashScreen = document.getElementById('splash-screen');
+            const startButton = document.getElementById('start-button');
+            const selectionScreen = document.getElementById('selection-screen');
+            const contentScreen = document.getElementById('content-screen');
+            const backButton = document.getElementById('back-button');
+            const contentTitle = document.getElementById('content-title');
+            const contentWrapper = document.getElementById('content-wrapper');
+
+            // Initial state: hide selection and content screens
+            selectionScreen.style.display = 'none';
+            contentScreen.style.display = 'none';
+            splashScreen.classList.remove('hidden');
+
+            // Handle the "Get Started" button click
+            startButton.addEventListener('click', () => {
+                splashScreen.classList.add('opacity-0');
+                setTimeout(() => {
+                    splashScreen.style.display = 'none';
+                    selectionScreen.style.display = 'block';
+                    setTimeout(() => {
+                        selectionScreen.classList.remove('opacity-0');
+                    }, 50); // Small delay to allow the element to be displayed before animating
+                }, 500); // Wait for the fade-out transition to finish
+            });
+
+            // Handle category card clicks
+            document.querySelectorAll('[data-category]').forEach(card => {
+                card.addEventListener('click', (event) => {
+                    const categoryId = event.currentTarget.dataset.category;
+                    const template = document.getElementById(`template-${categoryId}`);
+                    if (template) {
+                        // Extract content and title from the template
+                        const content = template.content.cloneNode(true);
+                        const titleText = event.currentTarget.querySelector('h3').textContent;
+
+                        // Hide selection screen and show content screen
+                        selectionScreen.classList.add('opacity-0');
+                        setTimeout(() => {
+                            selectionScreen.style.display = 'none';
+                            contentScreen.style.display = 'block';
+                            setTimeout(() => {
+                                contentScreen.classList.remove('opacity-0');
+                            }, 50); // Small delay before animating in
+                        }, 500);
+
+                        // Update content and scroll to the top
+                        contentTitle.textContent = titleText;
+                        contentWrapper.innerHTML = '';
+                        contentWrapper.appendChild(content);
+                        contentWrapper.scrollTop = 0;
+                    }
+                });
+            });
+
+            // Handle back button click
+            backButton.addEventListener('click', () => {
+                contentScreen.classList.add('opacity-0');
+                setTimeout(() => {
+                    contentScreen.style.display = 'none';
+                    selectionScreen.style.display = 'block';
+                    setTimeout(() => {
+                        selectionScreen.classList.remove('opacity-0');
+                    }, 50); // Small delay before animating in
+                }, 500);
+            });
+        });
+    </script>
+</body>
+</html>
